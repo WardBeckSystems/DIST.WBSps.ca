@@ -8,6 +8,7 @@ held. At 0 the audio is untouched.
 |---|---|
 | face (XTM EFFECTS rack) | `web/SONIC.ts` |
 | DSP (TAP, plugins, page) | Ward-Beck-Plugin-Core `inserts/src/sonic.rs` |
+| VST3 / CLAP plugin | `plugin/` (`python3 tools/build_plugins.py SONIC` in WBSps.ca: build, deploy to ~/.vst3 + ~/.clap, load in REAPER) |
 | TAP | `POST /api/racks {id: "SONIC", source, settings: {magic: 0…1, insert}}` |
 
 © 2016 Tony Kuzub. Ward-Beck Systems is a trademark. Usage and permissions: 1@like.audio

@@ -1,0 +1,106 @@
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
+//! SONIC, the Ward-Beck distortion (DIST.WBSps.ca; user, 2026-12-09: "a distortion plugin that has one knob called
+//! Magic that just takes the signal and distorts it and mixes in the distortion"). The DSP is Ward-Beck-Plugin-Core's
+//! `wbs_inserts::sonic` (the Audio Tap and the XTM run the same); this crate is its VST3 / CLAP plugin.
+
+pub use wbs_inserts::sonic::Sonic;
+
+#[cfg(feature = "vst")]
+mod editor;
+#[cfg(feature = "vst")]
+pub use plugin::*;
+
+#[cfg(feature = "vst")]
+mod plugin {
+    use super::Sonic;
+    use nih_plug::prelude::*;
+    use std::sync::atomic::{AtomicU32, Ordering};
+    use std::sync::Arc;
+    use wbs_inserts::Dsp;
+
+    /// the heat (dBFS of the distortion mixed in), from the audio thread to the panel
+    #[derive(Default)]
+    pub struct Telemetry { pub heat: AtomicU32 }
+
+    #[derive(Params)]
+    pub struct ParamsSonic {
+        #[persist = "editor-state"]
+        pub editor_state: Arc<wbs_panel::nih_plug_egui::EguiState>,
+        #[id = "ins"]
+        pub insert: BoolParam,
+        #[id = "magic"]
+        pub magic: FloatParam,
+    }
+
+    impl Default for ParamsSonic {
+        fn default() -> Self {
+            ParamsSonic {
+                editor_state: crate::editor::default_state(),
+                insert: BoolParam::new("IN", true),
+                magic: FloatParam::new("MAGIC", 0.0, FloatRange::Linear { min: 0.0, max: 1.0 })
+                    .with_smoother(SmoothingStyle::Linear(20.0))
+                    .with_value_to_string(Arc::new(|v| format!("{:.1}", v * 10.0))),
+            }
+        }
+    }
+
+    pub struct Plugin {
+        params: Arc<ParamsSonic>,
+        dsp: Sonic,
+        rate: u32,
+        telemetry: Arc<Telemetry>,
+    }
+
+    impl Default for Plugin {
+        fn default() -> Self {
+            Plugin { params: Arc::new(ParamsSonic::default()), dsp: Sonic::new(), rate: 48000, telemetry: Arc::new(Telemetry::default()) }
+        }
+    }
+
+    impl nih_plug::prelude::Plugin for Plugin {
+        const NAME: &'static str = "WBS SONIC Distortion";
+        const VENDOR: &'static str = "Ward-Beck Systems";
+        const URL: &'static str = "https://ward-beck.ca";
+        const EMAIL: &'static str = "info@ward-beck.ca";
+        const VERSION: &'static str = env!("CARGO_PKG_VERSION");
+        const AUDIO_IO_LAYOUTS: &'static [AudioIOLayout] = &[
+            AudioIOLayout { main_input_channels: NonZeroU32::new(2), main_output_channels: NonZeroU32::new(2), ..AudioIOLayout::const_default() },
+            AudioIOLayout { main_input_channels: NonZeroU32::new(1), main_output_channels: NonZeroU32::new(1), ..AudioIOLayout::const_default() },
+        ];
+        type SysExMessage = ();
+        type BackgroundTask = ();
+
+        fn params(&self) -> Arc<dyn Params> { self.params.clone() }
+        fn editor(&mut self, _e: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
+            crate::editor::create(self.params.clone(), self.telemetry.clone())
+        }
+        fn initialize(&mut self, _l: &AudioIOLayout, c: &BufferConfig, _x: &mut impl InitContext<Self>) -> bool {
+            self.rate = c.sample_rate as u32;
+            true
+        }
+        fn reset(&mut self) { self.dsp = Sonic::new(); }
+        fn process(&mut self, buffer: &mut Buffer, _a: &mut AuxiliaryBuffers, _c: &mut impl ProcessContext<Self>) -> ProcessStatus {
+            self.dsp.set_insert(self.params.insert.value());
+            self.dsp.set_magic(self.params.magic.smoothed.next_step(buffer.samples() as u32));
+            self.dsp.process(self.rate, buffer.as_slice());
+            self.telemetry.heat.store(self.dsp.heat().to_bits(), Ordering::Relaxed);
+            ProcessStatus::Normal
+        }
+    }
+
+    impl ClapPlugin for Plugin {
+        const CLAP_ID: &'static str = "ca.ward-beck.sonic";
+        const CLAP_DESCRIPTION: Option<&'static str> = Some("Ward-Beck SONIC: one knob, MAGIC, drives the signal into a soft clipper and mixes the distortion in beside it");
+        const CLAP_MANUAL_URL: Option<&'static str> = Some("https://wardbecksystems.github.io/DIST.WBSps.ca/");
+        const CLAP_SUPPORT_URL: Option<&'static str> = None;
+        const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Stereo, ClapFeature::Mono, ClapFeature::Distortion];
+    }
+
+    impl Vst3Plugin for Plugin {
+        const VST3_CLASS_ID: [u8; 16] = *b"WBS-SONIC-Dist01";
+        const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Distortion];
+    }
+
+    nih_export_clap!(Plugin);
+    nih_export_vst3!(Plugin);
+}

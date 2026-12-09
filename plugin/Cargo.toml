@@ -1,0 +1,37 @@
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
+# SONIC, the Ward-Beck distortion, as a VST3 / CLAP plugin with its front panel: one knob, MAGIC.
+#   cargo xtask bundle wbs-sonic --release
+# The DSP is Ward-Beck-Plugin-Core's (inserts/src/sonic.rs): the same in the Audio Tap, the XTM and here.
+[package]
+name = "wbs-sonic"
+version = "26.12.9"
+edition = "2021"
+license = "LicenseRef-Ward-Beck"
+description = "Ward-Beck SONIC distortion: one knob, MAGIC, the distortion mixed in beside the clean signal"
+publish = false
+
+[workspace]
+members = ["xtask"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["vst"]
+vst = ["dep:nih_plug", "dep:wbs-panel"]
+# A window with the panel, no DAW needed: cargo run --release --features standalone --bin wbs-sonic-standalone
+standalone = ["vst", "nih_plug/standalone"]
+
+[[bin]]
+name = "wbs-sonic-standalone"
+path = "src/bin/standalone.rs"
+required-features = ["standalone"]
+
+[dependencies]
+wbs-inserts = { git = "https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core" }
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", optional = true }
+wbs-panel = { git = "https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core", optional = true }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
