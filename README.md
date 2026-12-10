@@ -1,5 +1,7 @@
 # DIST.WBSps.ca — SONIC
 
+Manual: [plugin/MANUAL.md](plugin/MANUAL.md) — the panel, every control, signal flow.
+
 The Ward-Beck distortion module: one knob, **MAGIC**. It drives the signal into a soft clipper (up to +32 dB, a
 touch of bias for even harmonics, low-passed at 7 kHz) and mixes that distortion in beside the clean signal, the level
 held. At 0 the audio is untouched.
