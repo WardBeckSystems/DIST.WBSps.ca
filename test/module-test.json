@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "reverb", "models": ["SONIC"]}
+  ],
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}
