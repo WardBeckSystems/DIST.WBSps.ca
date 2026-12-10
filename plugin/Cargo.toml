@@ -1,4 +1,4 @@
-# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
 # SONIC, the Ward-Beck distortion, as a VST3 / CLAP plugin with its front panel: one knob, MAGIC.
 #   cargo xtask bundle wbs-sonic --release
 # The DSP is Ward-Beck-Plugin-Core's (inserts/src/sonic.rs): the same in the Audio Tap, the XTM and here.
