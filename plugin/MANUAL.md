@@ -96,4 +96,4 @@ XTM shows it in the EFFECTS rack (face `web/SONIC.ts`, label DISTORTION).
 - **Hiss or hum comes up:** the drive lifts low-level noise with everything else (see the tips); gate or clean the
   source before SONIC.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Usage and permissions: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
