@@ -39,7 +39,7 @@ fn draw(ui: &mut egui::Ui, f: &Face, s: &ParamSetter, p: &ParamsSonic, t: &Telem
     text(ui, 88.0, 250.0, "MAGIC", 12.0);
     let heat = f32::from_bits(t.heat.load(Ordering::Relaxed));
     let (x, y) = f.at(88.0, 330.0);
-    f.led(ui.painter(), x, y, Led::Amber, p.insert.value() && heat > -60.0);
+    f.led(ui.painter(), x, y, Led::Amber, wbs_inserts::sonic::Sonic::heat_lit(p.insert.value(), heat));
     text(ui, 88.0, 352.0, "HEAT", 8.5);
     let (x, y) = f.at(88.0, 500.0);
     f.push(ui, s, &p.insert, x, y, Size::Large, Button::Red);
