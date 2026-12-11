@@ -14,7 +14,7 @@ const W = 55.49, C = W / 2;
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
-    { kind: 'knob', key: 'magic', label: 'MAGIC', at: [C, 150], d: 30, cap: 'red', min: 0, max: 1, step: 0.01, ticks: 11,
+    { kind: 'knob', key: 'magic', label: 'MAGIC', at: [C, 150], d: 30, barrel: true, cap: 'red', min: 0, max: 1, step: 0.01, ticks: 11,
       fmt: (v) => `${Math.round(v * 100)} %`, scale: [[0, '0'], [0.5, '5'], [1, '10']] },
     { kind: 'text', at: [C, 122], s: 'MAGIC', size: 3 },
     { kind: 'led', label: 'HEAT (the distortion mixed in)', at: [C, 90], colour: 'amber', meter: 'on', when: ['insert'], size: 6 },
