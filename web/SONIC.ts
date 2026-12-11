@@ -18,8 +18,10 @@ const PANEL: Panel = {
       fmt: (v) => `${Math.round(v * 100)} %`, scale: [[0, '0'], [0.5, '5'], [1, '10']] },
     { kind: 'text', at: [C, 122], s: 'MAGIC', size: 3 },
     { kind: 'led', label: 'HEAT (the distortion mixed in)', at: [C, 90], colour: 'amber', meter: 'on', when: ['insert'], size: 6 },
+    // a piece of masking tape; IN beside its key, a little lower (user, 2026-12-10)
+    { kind: 'html', key: 'tape', at: [C, 64], w: 44 },
     { kind: 'push', key: 'insert', label: 'IN', at: [C, 42], d: 9, colour: 'red' },
-    { kind: 'text', at: [C, 33], s: 'IN', size: 2.4 },
+    { kind: 'text', at: [C + 9, 38], s: 'IN', size: 2.4 },
   ],
 };
 
