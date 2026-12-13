@@ -2,32 +2,44 @@
 
 The SONIC distortion module: one knob, MAGIC.
 
-## Automated
+## Automated test
 
-From the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
+Run this command in the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a
+submodule):
 
 ```sh
 node tools/module-test.mjs DIST.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists:
+The command uses [test/module-test.json](test/module-test.json). It checks these items:
 
-- links: every link in this repo's Markdown and HTML resolves, files tracked by git, `#anchors` on their headings
-- browser: the XTM built and opened headless, EFFECTS → REVERB pressed: SONIC shown; no part spilling out of a module, no script error
-- api (when the Tap answers on :8467, GET only): `/api/racks` answers 200 JSON with the listed keys
+| Check | What it checks |
+|---|---|
+| Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
+| The XTM, headless, on EFFECTS → REVERB | SONIC shows. No part is outside its module. No script error. |
+| `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
-Exit 0: every part passed or was skipped. A failure says why under the summary table; the screenshot is in the scratch folder.
+Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
+the scratch folder.
 
-## By hand
+The plugin: `cargo check --offline --no-default-features` in `plugin/` checks the DSP part. The full plugin
+(feature `vst`) needs the X11 development libraries (`x11-xcb`).
+
+## Test by hand
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open EFFECTS → REVERB; SONIC is on the rack's second page.
-2. Pick a router input on its RECEIVER. At MAGIC 0 the audio is untouched (IN and OUT bars match).
-3. Turn MAGIC up: the distortion is mixed in beside the clean signal; the level holds.
-4. The plugin: `python3 tools/build_plugins.py SONIC` in WBSps.ca builds it and loads it in REAPER (see plugin/MANUAL.md).
+1. Open EFFECTS → REVERB. SONIC is on the second page of the rack.
+2. On its RECEIVER, pick an input of the router. At MAGIC 0, make sure that the audio does not change (the IN and
+   OUT bars are the same).
+3. Turn MAGIC up. Make sure that the distortion is mixed in with the clean signal, and that the level stays the same.
+4. The plugin: run `python3 tools/build_plugins.py SONIC` in WBSps.ca. It builds the plugin and loads it in REAPER
+   (see plugin/MANUAL.md).
+
+Last test by hand: not recorded.
 
 ## Links
 
-[.github/workflows/links.yml](.github/workflows/links.yml) checks every Markdown link on each push, pull request and weekly
-(two at a time; a 429 counts as fine). Outside links from here: add `--external` to the command above.
+[.github/workflows/links.yml](.github/workflows/links.yml) checks each Markdown link on each push, each pull request
+and each week (two at a time; a 429 counts as a pass). To check outside links too, add `--external` to the command
+above.
