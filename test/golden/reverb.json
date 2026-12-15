@@ -3,18 +3,14 @@
   "modules": [
     {
       "model": "RBX30",
-      "keys": 4,
-      "lit": [
-        3
-      ],
+      "keys": 3,
+      "lit": [],
       "dm": []
     },
     {
       "model": "RBX30",
-      "keys": 4,
-      "lit": [
-        3
-      ],
+      "keys": 3,
+      "lit": [],
       "dm": []
     },
     {
