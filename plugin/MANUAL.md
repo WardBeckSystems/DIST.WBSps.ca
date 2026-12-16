@@ -1,6 +1,6 @@
 # SONIC Distortion — plugin manual
 
-SONIC is the Ward-Beck distortion, made 2026|59 for the XTM EFFECTS rack: one knob, MAGIC. It drives the signal
+SONIC is the Ward-Beck distortion, made 2026|59 for the XTM EFFECTS bucket: one knob, MAGIC. It drives the signal
 into a soft clipper and mixes that distortion in beside the clean signal, with the level held. It is not a copy of
 an older module. This crate (`wbs-sonic`) is its VST3 / CLAP plugin and standalone app. The DSP is the same code the
 Audio Tap and the XTM run (Ward-Beck-Plugin-Core `inserts/src/sonic.rs`).
@@ -70,8 +70,8 @@ With IN out or MAGIC at 0 the whole chain is skipped.
 ## In the Ward-Beck Audio Tap
 
 The same DSP is in Ward-Beck-Plugin-Core `inserts` (module id `SONIC`, "Sonic Distortion"). The Audio Tap runs it as a
-rack module: `POST /api/racks {id: "SONIC", source, settings: {magic: 0…1, insert}}`, with meters `on` and `heat`. The
-XTM shows it in the EFFECTS rack (face `web/SONIC.ts`, label DISTORTION).
+bucket module: `POST /api/racks {id: "SONIC", source, settings: {magic: 0…1, insert}}`, with meters `on` and `heat`. The
+XTM shows it in the EFFECTS bucket (face `web/SONIC.ts`, label DISTORTION).
 
 ## Specifications
 

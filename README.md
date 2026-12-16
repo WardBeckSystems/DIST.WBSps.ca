@@ -2,7 +2,7 @@
 
 SONIC is the Ward-Beck distortion module. It has one knob: **MAGIC**.
 
-- The XTM shows two SONIC modules in the REVERB rack (**EFFECTS → REVERB**).
+- The XTM shows two SONIC modules in the REVERB bucket (**EFFECTS → REVERB**).
 - The Audio Tap runs it as an insert (`/api/racks`).
 - `plugin/` builds it as a VST3 / CLAP plugin.
 - The user asked for it (user, 2026-12-09: "another effect called Sonic. This is a distortion plugin that has one
@@ -21,7 +21,7 @@ Manual of the plugin: [plugin/MANUAL.md](plugin/MANUAL.md) (the panel, each cont
 | MAGIC | The drive and the level of the distortion mixed in (0 … 10). |
 | HEAT | The amber lamp. It is as bright as the distortion mixed in. |
 | IN | The red key. Puts the module in or out. |
-| Masking tape | A name on the module (the REVERB rack keeps it). |
+| Masking tape | A name on the module (the REVERB bucket keeps it). |
 
 ## API
 

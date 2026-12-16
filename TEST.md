@@ -29,7 +29,7 @@ The plugin: `cargo check --offline --no-default-features` in `plugin/` checks th
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open EFFECTS → REVERB. SONIC is on the second page of the rack.
+1. Open EFFECTS → REVERB. SONIC is on the second page of the bucket.
 2. On its RECEIVER, pick an input of the router. At MAGIC 0, make sure that the audio does not change (the IN and
    OUT bars are the same).
 3. Turn MAGIC up. Make sure that the distortion is mixed in with the clean signal, and that the level stays the same.
