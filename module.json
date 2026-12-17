@@ -11,12 +11,11 @@
       "engine": { "plugin": "racks", "device": "SONIC.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the source at RECEIVER.",
+        "PUSH the bottom screw. PICK the source.",
+        "PUSH the screw again to close it.",
         "WATCH IN: the red key must be in.",
         "TURN MAGIC up from 0.",
-        "WATCH the amber lamp light.",
-        "LISTEN: the sound gets rough."
+        "WATCH the amber lamp light: the sound changes."
       ]
     }
   ]
