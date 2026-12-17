@@ -2,19 +2,19 @@
   "view": "reverb",
   "modules": [
     {
-      "model": "RBX30",
+      "model": "M465S",
       "keys": 3,
       "lit": [],
       "dm": []
     },
     {
-      "model": "RBX30",
+      "model": "M465S",
       "keys": 3,
       "lit": [],
       "dm": []
     },
     {
-      "model": "REMT",
+      "model": "M465P",
       "keys": 5,
       "lit": [
         1,
@@ -23,7 +23,7 @@
       "dm": []
     },
     {
-      "model": "REMT",
+      "model": "M465P",
       "keys": 5,
       "lit": [
         1,
@@ -32,7 +32,7 @@
       "dm": []
     },
     {
-      "model": "DLY-1K",
+      "model": "M423K",
       "keys": 12,
       "lit": [
         11
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "model": "DLY-1K",
+      "model": "M423K",
       "keys": 12,
       "lit": [
         11
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "model": "RMA-404",
+      "model": "M400F",
       "keys": 9,
       "lit": [
         6,
@@ -75,7 +75,7 @@
       "dm": []
     },
     {
-      "model": "RMA-404",
+      "model": "M400F",
       "keys": 9,
       "lit": [
         6,
@@ -84,7 +84,7 @@
       "dm": []
     },
     {
-      "model": "SONIC",
+      "model": "M459S",
       "keys": 3,
       "lit": [
         2
@@ -92,7 +92,7 @@
       "dm": []
     },
     {
-      "model": "SONIC",
+      "model": "M459S",
       "keys": 3,
       "lit": [
         2

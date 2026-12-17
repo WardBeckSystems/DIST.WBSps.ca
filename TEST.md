@@ -1,6 +1,6 @@
-# Test: SONIC
+# Test: M459S SONIC
 
-The SONIC distortion module: one knob, MAGIC.
+The M459S SONIC distortion module: one knob, MAGIC.
 
 ## Automated test
 
@@ -16,7 +16,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 | Check | What it checks |
 |---|---|
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
-| The XTM, headless, on EFFECTS → REVERB | SONIC shows. No part is outside its module. No script error. |
+| The XTM, headless, on EFFECTS → REVERB | The M459S shows. No part is outside its module. No script error. |
 | `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
 Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
@@ -29,7 +29,7 @@ The plugin: `cargo check --offline --no-default-features` in `plugin/` checks th
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open EFFECTS → REVERB. SONIC is on the second page of the bucket.
+1. Open EFFECTS → REVERB. The two M459S SONIC are the last two modules of bucket 1.
 2. On its RECEIVER, pick an input of the router. At MAGIC 0, make sure that the audio does not change (the IN and
    OUT bars are the same).
 3. Turn MAGIC up. Make sure that the distortion is mixed in with the clean signal, and that the level stays the same.

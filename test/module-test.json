@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "reverb", "models": ["SONIC"]}
+    {"view": "reverb", "models": ["M459S"]}
   ],
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}

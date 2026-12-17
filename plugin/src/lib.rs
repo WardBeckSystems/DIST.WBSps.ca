@@ -6,7 +6,21 @@
 //!
 //! The DSP is `wbs_inserts::sonic` from Ward-Beck-Plugin-Core. The Audio Tap and the XTM run the same DSP. This crate
 //! adds only the plugin wrapper (feature `vst`) and its panel (editor.rs).
+//!
+//! # Example
+//!
+//! ```
+//! use wbs_inserts::{sonic::Sonic, Dsp};
+//!
+//! let mut sonic = Sonic::new();
+//! sonic.set_magic(0.5); // MAGIC 5 on the face
+//! let mut left = vec![0.5f32; 480];
+//! let mut right = left.clone();
+//! sonic.process(48_000, &mut [&mut left, &mut right]); // in place, one slice for each channel
+//! assert!(Sonic::heat_lit(true, sonic.heat())); // the HEAT lamp
+//! ```
 
+/// The DSP: `new`, `set_magic` (0 … 1), `set_insert`, `heat` (dBFS) and `heat_lit`; `process` is in `wbs_inserts::Dsp`.
 pub use wbs_inserts::sonic::Sonic;
 
 #[cfg(feature = "vst")]

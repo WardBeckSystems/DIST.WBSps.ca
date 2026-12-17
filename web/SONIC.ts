@@ -1,13 +1,16 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The face of SONIC, the distortion module (user, 2026-12-09: "another effect called Sonic. This is a distortion
+ * The face of the M459S, SONIC, the distortion module (user, 2026-12-09: "another effect called Sonic. This is a distortion
  * plugin that has one knob called Magic that just takes the signal and distorts it and mixes in the distortion";
  * "this module to be DIST.WBSps.ca").
  *
  * - One large red MAGIC knob. It sets the drive of the signal and the level of the distortion mixed in with the clean
  *   signal (0: no change).
- * - The amber lamp is as bright as the distortion mixed in.
+ * - The amber HEAT lamp is lit while the distortion mixed in is above −60 dBFS.
  * - The red IN key at the bottom.
+ *
+ * The id stays SONIC (the insert, its flows, its settings). Only the number on the face is M459S; the name SONIC is
+ * engraved above MAGIC (user, 2026-12-17).
  *
  * The DSP is Ward-Beck-Plugin-Core inserts/src/sonic.rs. The TAP, the plugins and the page use the same DSP.
  *
@@ -19,10 +22,11 @@ import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 /** The width of the panel and its centre line, mm. */
 const W = 55.49, C = W / 2;
 
-/** The SONIC panel: MAGIC, the HEAT lamp, tape and IN. */
+/** The SONIC panel: its name, MAGIC, the HEAT lamp, tape and IN. */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
+    { kind: 'text', at: [C, 184], s: 'SONIC', size: 5 },
     { kind: 'knob', key: 'magic', label: 'MAGIC', at: [C, 150], d: 30, barrel: true, cap: 'red', min: 0, max: 1, step: 0.01, ticks: 11,
       fmt: (v) => `${Math.round(v * 100)} %`, scale: [[0, '0'], [0.5, '5'], [1, '10']] },
     { kind: 'text', at: [C, 122], s: 'MAGIC', size: 3 },
@@ -35,4 +39,4 @@ const PANEL: Panel = {
 };
 
 /** The SONIC face. Why: the REVERB rack puts two in its rack. */
-export const SONIC: InsertFace = { id: 'SONIC', label: 'DISTORTION', groups: [], panel: PANEL };
+export const SONIC: InsertFace = { id: 'SONIC', model: 'M459S', label: 'DISTORTION', groups: [], panel: PANEL };
