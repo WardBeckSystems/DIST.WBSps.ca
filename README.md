@@ -1,4 +1,4 @@
-# DIST.WBSps.ca: M459S SONIC
+# M459S-SONIC.WBSps.ca: M459S SONIC
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
@@ -235,7 +235,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-sonic = { git = "https://github.com/WardBeckSystems/DIST.WBSps.ca" }
+wbs-sonic = { git = "https://github.com/WardBeckSystems/M459S-SONIC.WBSps.ca" }
 ```
 
 The example [plugin/src/lib.rs](plugin/src/lib.rs):

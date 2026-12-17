@@ -133,7 +133,7 @@ mod plugin {
     impl ClapPlugin for Plugin {
         const CLAP_ID: &'static str = "ca.ward-beck.sonic";
         const CLAP_DESCRIPTION: Option<&'static str> = Some("Ward-Beck SONIC: one knob, MAGIC, drives the signal into a soft clipper and mixes the distortion in beside it");
-        const CLAP_MANUAL_URL: Option<&'static str> = Some("https://wardbecksystems.github.io/DIST.WBSps.ca/");
+        const CLAP_MANUAL_URL: Option<&'static str> = Some("https://wardbecksystems.github.io/M459S-SONIC.WBSps.ca/");
         const CLAP_SUPPORT_URL: Option<&'static str> = None;
         const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Stereo, ClapFeature::Mono, ClapFeature::Distortion];
     }
