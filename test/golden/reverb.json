@@ -3,39 +3,39 @@
   "modules": [
     {
       "model": "M465S",
-      "keys": 3,
+      "keys": 2,
       "lit": [],
       "dm": []
     },
     {
       "model": "M465S",
-      "keys": 3,
+      "keys": 2,
       "lit": [],
       "dm": []
     },
     {
       "model": "M465P",
-      "keys": 5,
+      "keys": 4,
       "lit": [
-        1,
-        3
+        0,
+        2
       ],
       "dm": []
     },
     {
       "model": "M465P",
-      "keys": 5,
+      "keys": 4,
       "lit": [
-        1,
-        3
+        0,
+        2
       ],
       "dm": []
     },
     {
       "model": "M423K",
-      "keys": 12,
+      "keys": 11,
       "lit": [
-        11
+        10
       ],
       "dm": [
         "0",
@@ -50,9 +50,9 @@
     },
     {
       "model": "M423K",
-      "keys": 12,
+      "keys": 11,
       "lit": [
-        11
+        10
       ],
       "dm": [
         "0",
@@ -67,35 +67,35 @@
     },
     {
       "model": "M400F",
-      "keys": 9,
+      "keys": 8,
       "lit": [
-        6,
-        8
+        5,
+        7
       ],
       "dm": []
     },
     {
       "model": "M400F",
-      "keys": 9,
+      "keys": 8,
       "lit": [
-        6,
-        8
+        5,
+        7
       ],
       "dm": []
     },
     {
       "model": "M459S",
-      "keys": 3,
+      "keys": 2,
       "lit": [
-        2
+        1
       ],
       "dm": []
     },
     {
       "model": "M459S",
-      "keys": 3,
+      "keys": 2,
       "lit": [
-        2
+        1
       ],
       "dm": []
     }
