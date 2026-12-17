@@ -1,5 +1,11 @@
 # DIST.WBSps.ca: M459S SONIC
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M459S SONIC Distortion** | MIXES DISTORTION WITH THE CLEAN SIGNAL | [#reverb](https://xtm.wbsps.ca/#reverb) | new; from [M459](https://github.com/WardBeckSystems/MODULES.ROUTING.M459-Effects-Switcher-Module) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src) |
+<!-- /made:top -->
+
 The M459S SONIC is the Ward-Beck distortion module. It has one knob: **MAGIC**. It is a new module, not a copy of an
 older one. Its number comes from the M459 Effects Switcher family.
 
@@ -17,6 +23,39 @@ The number on the face is M459S. The insert id, its flows and its settings keep 
 
 Manual of the plugin: [plugin/MANUAL.md](plugin/MANUAL.md) (the panel, each control, the signal flow).
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M459S SONIC Distortion" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: REVERB in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M459S for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
+## How to use
+
+<!-- made:use -->
+Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. WATCH IN: the red key must be in.
+4. TURN MAGIC up from 0.
+5. WATCH the amber lamp light.
+6. LISTEN: the sound gets rough.
+<!-- /made:use -->
+
 ## Controls
 
 | Control | What it does |
@@ -27,7 +66,201 @@ Manual of the plugin: [plugin/MANUAL.md](plugin/MANUAL.md) (the panel, each cont
 | RECEIVER | Push the bottom screw to open it. Picks the MXL flow that the module takes. |
 | Masking tape | A name on the module (the REVERB bucket keeps it). |
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| SONIC | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| SONIC | out | `wbs-rack-sonic`, named `<source>.Equalized` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/sonic/magic` is `GetRacksSonicMagic` and `SetRacksSonicMagic`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `SONIC.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "SONIC",
+  "module": "SONIC",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": { "insert": true, "magic": 0, "pre_gain_db": 0, "pre_drive": 0, "out_drive": 0, "out_db": 0 },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"SONIC","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"SONIC","settings":{"magic":0}}'
+curl -s localhost:8467/api/racks -d '{"id":"SONIC","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+```
+POST /api/racks    {id: "SONIC", source, settings: {magic: 0…1, insert}}
+GET  /api/racks    {modules, racks}
+```
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/sonic/on` | M459S · IN | bool | true, false | – | – | get, set |
+| `racks/sonic/insert` | M459S · INSERT | bool | true, false | – | – | get, set |
+| `racks/sonic/magic` | M459S · MAGIC | number | 0 … 1 | – | – | get, set |
+| `racks/sonic/pre_gain_db` | M459S · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/sonic/pre_drive` | M459S · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/sonic/out_drive` | M459S · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/sonic/out_db` | M459S · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src). The code states no latency.
+
+<details>
+<summary>65 public items</summary>
+
+| Public item | What it does |
+|---|---|
+| `trait Dsp: Send` | One module's DSP behind a common face. |
+| `struct ModuleDef` | A module that can be inserted. |
+| `const MODULES: &[ModuleDef]` | – |
+| `const RETIRED: &[(&str, &str)] = &[("M807", "redundant with the AUTOFADER (P1 …` | Modules that were retired with nothing in their place: a saved one loads as nothing (the audio passes) and says so. |
+| `fn modules_json() -> Value` | – |
+| `struct Insert` | – |
+| `fn new(module: &str) -> Option<Insert>` (`Insert`) | – |
+| `fn json(&self, meters: bool) -> Value` (`Insert`) | – |
+| `struct Chains` | Chains of inserts by slot name. |
+| `type Change = String` | What a `Chains::post` did, for a host's log. |
+| `fn new(slots: &[&str]) -> Chains` (`Chains`) | – |
+| `fn active(&self, slot: &str) -> bool` (`Chains`) | – |
+| `fn process(&mut self, slot: &str, sample_rate: u32, chans: &mut [&mut [f32]])` (`Chains`) | – |
+| `fn status(&self) -> Value` (`Chains`) | Every slot's chain, with meters, and the modules on offer. |
+| `fn meters(&self) -> Value` (`Chains`) | Every slot's meters only (cheap to poll). |
+| `fn save(&self) -> Value` (`Chains`) | The chains without meters: what a host saves. |
+| `fn load(&mut self, saved: &Value)` (`Chains`) | Chains as `Chains::save` wrote them; unknown modules and bad settings are skipped, a retired one (RETIRED) with a line on stderr. |
+| `fn post(&mut self, d: &Map<String, Value>) -> Result<Change, String>` (`Chains`) | Applies one command (the grammar above). |
+| `struct Pre` | The preamp in front of every module and the trim after it: GAIN into the module, DRIVE IN a soft clip (tanh(k·x) / tanh(k), k = 10 × drive: none at 0, its … |
+| `fn new(inner: Box<dyn Dsp>) -> Pre` (`Pre`) | – |
+| `const C: f64 = 343.2` (`xtc`) | The speed of sound the Python uses, m/s. |
+| `const THRESHOLD_DB: f64 = -70.0` (`xtc`) | `recursive_cancel`'s stop: a copy's peak under this, dB from the channel's peak. |
+| `struct Geometry` (`xtc`) | Where the speakers and the listener are, metres (the Python's -s, -l, -e). |
+| `const PYTHON: Geometry = Geometry` (`xtc`, `Geometry`) | The Python's defaults: laptop speakers a foot apart, 22 in away, a 21.5 cm head. |
+| `struct Paths` (`xtc`) | What the geometry gives (`compute_geometry` and `cancel_crosstalk`'s first lines). |
+| `fn delta_d(&self) -> f64` (`xtc`, `Paths`) | Δd, the extra path round the head, m |
+| `fn delay_s(&self) -> f64` (`xtc`, `Paths`) | the crosstalk's delay, s |
+| `fn attenuation(&self) -> f64` (`xtc`, `Paths`) | the crosstalk's level (inverse distance), as a gain |
+| `fn geometry(g: Geometry) -> Paths` (`xtc`) | The Python's `compute_geometry`. |
+| `fn headshadow(azimuth: f64, r: f64, sr: f64) -> (f64, f64, f64)` (`xtc`) | The Python's `headshadow_filter_coefficients` (Zölzer, DAFX 2011, pp. |
+| `struct SpatialIntercom` (`xtc`) | Spatial Intercom's per-user XTC settings (`XTCSettings`, Admin › Users › user › XTC), centimetres. |
+| `fn to_geometry(&self) -> Geometry` (`xtc`, `SpatialIntercom`) | – |
+| `const ROOMS: [(&str, &str); 5] = [("A", "red"), ("B", "blue"), ("C", "green") …` (`xtc`) | The rooms, as Spatial Intercom names them, and their badge colours (its `roomcolors`). |
+| `struct Room` (`xtc`) | One of Spatial Intercom's rooms (`RoomData`, Admin › Rooms › ROOM A … E; `rooms_defs.ts` `defaultRoom`). |
+| `const WALLS: [&str; 6] = ["front", "back", "left", "right", "ceiling", "f …` (`xtc`) | The attenuation keys, in `Room::attn`'s order. |
+| `fn new(letter: &str) -> Option<Room>` (`xtc`, `Room`) | `defaultRoom(letter)`; None for a letter that is not A … E. |
+| `fn colour(&self) -> &'static str` (`xtc`, `Room`) | The badge colour (A red, B blue, C green, D pink, E amber). |
+| `fn to_json(&self) -> serde_json::Value` (`xtc`, `Room`) | As Spatial Intercom sends it (`node.rooms`, `-rooms.modify`). |
+| `fn set_json(&mut self, v: &serde_json::Value) -> Result<(), String>` (`xtc`, `Room`) | Changes from a Spatial Intercom `RoomData` (whole or in part), each value checked against its slider's range. |
+| `fn filtfilt(b0: f64, b1: f64, a1: f64, x: &[f64]) -> Vec<f64>` (`xtc`) | scipy `filtfilt(b, a, x)` for a first-order filter: odd padding of 3 × max(len a, len b) = 6 samples, the steady-state start (`lfilter_zi`) scaled by the edge … |
+| `fn cancel_crosstalk(signal: &[f64], p: Paths, hs: (f64, f64, f64), sr: f64) -> (Vec<f64>, Vec<f64>, usize)` (`xtc`) | `cancel_crosstalk`: (near-ear copies summed, far-ear copies summed) for one channel, and how many passes it took. |
+| `fn cancel_file(left: &[f64], right: &[f64], sr: f64, g: Geometry) -> [Vec<f64>; 2]` (`xtc`) | The whole of the Python's `process_file` between reading and writing: a binaural pair in, the speaker feeds out (longer than the input by the cancelling tail … |
+| `const HEAT_LIT: f32 = -60.0` (`sonic`) | dBFS of the distortion mixed in over which the HEAT lamp lights |
+| `struct Sonic` (`sonic`) | – |
+| `fn new() -> Sonic` (`sonic`, `Sonic`) | – |
+| `fn set_magic(&mut self, m: f32)` (`sonic`, `Sonic`) | MAGIC, 0 … 1 (clamped) |
+| `fn set_insert(&mut self, on: bool)` (`sonic`, `Sonic`) | – |
+| `fn heat(&self) -> f32` (`sonic`, `Sonic`) | the distortion mixed in, dBFS (−120: none) |
+| `fn heat_lit(insert: bool, heat: f32) -> bool` (`sonic`, `Sonic`) | the HEAT lamp: IN, and the distortion mixed in above HEAT_LIT dBFS (the plugin panel and the XTM face alike) |
+| `const COEF: [[f32; 12]; 4]` (`truepeak`) | The 48 coefficients: `COEF[p][k]` = phase p, tap k (tap k multiplies the sample k back). |
+| `const SPAN: usize = 12` (`truepeak`) | The span of one true peak, in samples: the samples n − SPAN + 1 … n make the peak found at n. |
+| `struct TruePeak` (`truepeak`) | The interpolator of one channel: the last 12 samples, written twice so a window is always contiguous. |
+| `fn step(&mut self, x: f32) -> f32` (`truepeak`, `TruePeak`) | Pushes one sample and gives its true peak magnitude (linear). |
+| `fn dbtp(x: &[f32]) -> f64` (`truepeak`) | The true peak of a whole signal in dBTP (−200 at silence). |
+| `const CEILING_DBTP: (f32, f32) = (-12.0, 0.0)` (`truepeak`) | The ranges of the controls. |
+| `const LOOKAHEAD_MS: (f32, f32) = (0.5, 5.0)` (`truepeak`) | – |
+| `const RELEASE_MS: (f32, f32) = (10.0, 1000.0)` (`truepeak`) | – |
+| `const DRIVE_DB: (f32, f32) = (0.0, 20.0)` (`truepeak`) | – |
+| `struct TpLimiter` (`truepeak`) | The true-peak look-ahead limiter of the M466L (TP in): its controls, the delay line, the detectors and the meters. |
+| `fn new() -> TpLimiter` (`truepeak`, `TpLimiter`) | In, CEILING −1 dBTP (the usual delivery rule), LOOK-AHEAD 1.5 ms, RELEASE 100 ms, DRIVE 0, LINK in. |
+| `fn lookahead_samples(&self, rate: u32) -> usize` (`truepeak`, `TpLimiter`) | The look-ahead in samples at `rate`: LOOK-AHEAD to the sample, at least one true peak's span. |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`truepeak`, `TpLimiter`) | Limits `chans` in place (planar). |
+| `fn settings(&self) -> Value` (`truepeak`, `TpLimiter`) | The controls as JSON. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`truepeak`, `TpLimiter`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`truepeak`, `TpLimiter`) | The meters: IN lamp, gain reduction (held, falling 20 dB/s), LIM (1 dB or more), the output's true peak, and the latency (the look-ahead, to the sample; 0 when out). |
+
+</details>
+
+Insert id: `SONIC`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `on`, `heat`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `const SONIC` | [web/SONIC.ts](web/SONIC.ts) | The SONIC face. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `magic`, `insert`.
+<!-- /made:hooks -->
+
 ## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-sonic = { git = "https://github.com/WardBeckSystems/DIST.WBSps.ca" }
+```
+
+The example [plugin/src/lib.rs](plugin/src/lib.rs):
+
+```rust
+use wbs_inserts::{sonic::Sonic, Dsp};
+
+let mut sonic = Sonic::new();
+sonic.set_magic(0.5); // MAGIC 5 on the face
+let mut left = vec![0.5f32; 480];
+let mut right = left.clone();
+sonic.process(48_000, &mut [&mut left, &mut right]); // in place, one slice for each channel
+assert!(Sonic::heat_lit(true, sonic.heat())); // the HEAT lamp
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path plugin/Cargo.toml
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
 
 The DSP is the crate `wbs-inserts` (Ward-Beck-Plugin-Core, `inserts/src/sonic.rs`). Add it to `Cargo.toml`:
 
@@ -53,17 +286,32 @@ Test it: `cargo test --no-default-features` in `plugin/`.
 
 ## Reuse it
 
+<!-- made:reuse -->
+- **As a crate**: the DSP is [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts/src), in its own repo.
+- **As an insert**: `SONIC` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a plugin** (VST3, CLAP): the crate `wbs-sonic` in [plugin/](plugin/Cargo.toml).
+- **As a face**: the XTM mounts this repo as `DIST.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/modules/fx-faces.ts`):
+
+  ```ts
+  export { SONIC } from '../../DIST.WBSps.ca/web/SONIC';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
 - **In Rust:** the crate above. It has no I/O and no threads. The latency is 0 samples.
 - **In the Audio Tap or the XTM:** the insert id is `SONIC` (a second copy: `SONIC.2`).
 - **In a DAW:** the VST3 / CLAP plugin in `plugin/`.
 - **The face:** `SONIC` from `web/SONIC.ts` is data (an `InsertFace`). The XTM's `InsertRack` draws it.
 
-## API
+## Test
 
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs DIST.WBSps.ca
 ```
-POST /api/racks    {id: "SONIC", source, settings: {magic: 0…1, insert}}
-GET  /api/racks    {modules, racks}
-```
+<!-- /made:test -->
 
 ## Files
 
@@ -80,8 +328,6 @@ The DSP is Ward-Beck-Plugin-Core `inserts/src/sonic.rs`. The Tap, the plugins an
 
 To build the plugin, deploy it to `~/.vst3` and `~/.clap`, and load it in REAPER: `python3 tools/build_plugins.py
 SONIC` in WBSps.ca.
-
-Test procedure and link check: [TEST.md](TEST.md).
 
 ## Licence
 
