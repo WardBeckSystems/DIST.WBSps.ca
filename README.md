@@ -71,7 +71,7 @@ Open the XTM at [#reverb](https://xtm.wbsps.ca/#reverb). The [Ward-Beck Audio Ta
 | Module |  | Flow | Channels | Rate |
 |---|---|---|---|---|
 | SONIC | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
-| SONIC | out | `wbs-rack-sonic`, named `<source>.Equalized` | as the input | as the input |
+| SONIC | out | `wbs-rack-sonic`, named `<source>.Distorted` | as the input | as the input |
 
 Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/sonic/magic` is `GetRacksSonicMagic` and `SetRacksSonicMagic`.
 <!-- /made:io -->
